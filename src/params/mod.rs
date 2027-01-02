@@ -12,6 +12,7 @@ mod parameter;
 
 mod audio_bitrate;
 mod audio_crystalizer;
+mod audio_denoise;
 mod audio_pitch;
 mod audio_volume;
 mod crop;
@@ -28,6 +29,7 @@ mod video_scale;
 
 pub(crate) use audio_bitrate::*;
 pub(crate) use audio_crystalizer::*;
+pub(crate) use audio_denoise::*;
 pub(crate) use audio_pitch::*;
 pub(crate) use audio_volume::*;
 pub(crate) use crop::*;
@@ -68,6 +70,7 @@ pub(crate) fn create_params(
     if info.has_audio() {
         params.push(AudioBitrate::new_parameter());
         params.push(AudioCrystalizer::new_parameter());
+        params.push(AudioDenoise::new_parameter());
         params.push(AudioVolume::new_parameter());
         params.push(AudioPitch::new_parameter());
     }
@@ -144,7 +147,11 @@ pub(crate) fn recheck_params(params: &mut [Parameter]) {
 
         if matches!(
             param.id,
-            AudioBitrate::ID | AudioCrystalizer::ID | AudioPitch::ID | AudioVolume::ID
+            AudioBitrate::ID
+                | AudioCrystalizer::ID
+                | AudioDenoise::ID
+                | AudioPitch::ID
+                | AudioVolume::ID
         ) {
             param.enabled = !audio_is_disabled;
         }
@@ -183,6 +190,7 @@ pub(crate) fn apply_visitor(visitor: &mut dyn ParameterVisitor, params: &mut [Pa
             AudioVolume::ID => visitor.visit_audio_volume(&mut param.data),
             AudioBitrate::ID => visitor.visit_audio_bitrate(&mut param.data),
             AudioCrystalizer::ID => visitor.visit_audio_crystalizer(&mut param.data),
+            AudioDenoise::ID => visitor.visit_audio_denoise(&mut param.data),
             AudioPitch::ID => visitor.visit_audio_pitch(&mut param.data),
             SpeedFactor::ID => visitor.visit_speed_factor(&mut param.data),
             Crop::ID => visitor.visit_crop(&mut param.data),

@@ -3,6 +3,7 @@ use std::sync::{Arc, mpsc::Sender};
 use crate::{
     model::{
         AppEvent, CustomSelectData, InputConstraints, ValidationCallback, ValueFormatter,
+        audio_denoise_model::AudioDenoiseData,
         crop_model::CropData,
         lut_model::{LutData, LutFiles},
         trim_model::TrimData,
@@ -63,6 +64,7 @@ pub(crate) enum ParameterData {
     Toggle {
         value: bool,
     },
+    AudioDenoise(AudioDenoiseData),
     Trim(TrimData),
     Crop(CropData),
     Lut(LutData),
@@ -137,7 +139,9 @@ impl Parameter {
                 }
             }
             ParameterData::Lut(data) => data.toggle_prev(),
-            ParameterData::Trim(_) | ParameterData::Crop(_) => self.open_modal(event_sender),
+            ParameterData::AudioDenoise(_) | ParameterData::Trim(_) | ParameterData::Crop(_) => {
+                self.open_modal(event_sender)
+            }
         }
     }
 
@@ -186,7 +190,9 @@ impl Parameter {
                 }
             }
             ParameterData::Lut(data) => data.toggle_next(),
-            ParameterData::Trim(_) | ParameterData::Crop(_) => self.open_modal(event_sender),
+            ParameterData::AudioDenoise(_) | ParameterData::Trim(_) | ParameterData::Crop(_) => {
+                self.open_modal(event_sender)
+            }
         }
     }
 
@@ -209,6 +215,7 @@ impl Parameter {
                     value.clone()
                 }
             }
+            ParameterData::AudioDenoise(data) => data.to_string(),
             ParameterData::Trim(data) => data.to_string(),
             ParameterData::Crop(data) => data.to_string(),
             ParameterData::Lut(data) => data.to_string(),
@@ -239,6 +246,9 @@ impl Parameter {
             }
             ParameterData::Trim(data) => {
                 let _ = event_sender.send(AppEvent::OpenTrimModal(data.clone()));
+            }
+            ParameterData::AudioDenoise(data) => {
+                let _ = event_sender.send(AppEvent::OpenAudioDenoiseModal(*data));
             }
             ParameterData::Crop(data) => {
                 let _ = event_sender.send(AppEvent::OpenCropModal(data.clone()));
@@ -280,7 +290,9 @@ impl ParameterData {
     pub(crate) fn is_editable(&self) -> bool {
         matches!(
             self,
-            ParameterData::CustomSelect { .. } | ParameterData::Trim { .. }
+            ParameterData::CustomSelect { .. }
+                | ParameterData::AudioDenoise(_)
+                | ParameterData::Trim(_)
         )
     }
 }

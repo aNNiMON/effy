@@ -48,6 +48,12 @@ impl ParameterVisitor for PresetApplier<'_> {
         }
     }
 
+    fn visit_audio_denoise(&mut self, data: &mut ParameterData) {
+        if let Some(preset_value) = self.preset_map.get(AudioDenoise::ID) {
+            AudioDenoise::apply_preset(&self.ctx, data, preset_value);
+        }
+    }
+
     fn visit_audio_volume(&mut self, data: &mut ParameterData) {
         if let Some(preset_value) = self.preset_map.get(AudioVolume::ID) {
             AudioVolume::apply_preset(&self.ctx, data, preset_value);

@@ -16,14 +16,14 @@ use crate::config::theme_resolver::BUILTIN_THEMES;
 use crate::info::Info;
 use crate::model::{AppEvent, Pane};
 use crate::params::{
-    Crop, Lut, Parameter, ParameterData, Trim, apply_visitor, create_params, get_output_format,
-    recheck_params, save_preset,
+    AudioDenoise, Crop, Lut, Parameter, ParameterData, Trim, apply_visitor, create_params,
+    get_output_format, recheck_params, save_preset,
 };
 use crate::source::Source;
 use crate::ui::Theme;
 use crate::ui::modal::{
-    AlertKind, AlertModal, CopyModal, CropModal, CustomSelectModal, HelpModal, LutModal,
-    ModalResult, SaveAsFileModal, TrimModal, UiModal,
+    AlertKind, AlertModal, AudioDenoiseModal, CopyModal, CropModal, CustomSelectModal, HelpModal,
+    LutModal, ModalResult, SaveAsFileModal, TrimModal, UiModal,
 };
 use crate::ui::state::{InfoPaneState, OutputPaneState};
 
@@ -128,6 +128,9 @@ impl<'a> App<'a> {
                 Ok(AppEvent::OpenTrimModal(data)) => {
                     self.modal = Some(Box::new(TrimModal::new(data, self.info.get_duration())));
                 }
+                Ok(AppEvent::OpenAudioDenoiseModal(data)) => {
+                    self.modal = Some(Box::new(AudioDenoiseModal::new(data)));
+                }
                 Ok(AppEvent::OpenCropModal(data)) => {
                     self.modal = Some(Box::new(CropModal::new(
                         data,
@@ -186,6 +189,15 @@ impl<'a> App<'a> {
                         && let Some(crop) = modal.downcast_ref::<CropModal>()
                     {
                         *data = crop.into();
+                    }
+                    self.modal = None;
+                }
+                ModalResult::AudioDenoise => {
+                    if let Some(param) = self.params.iter_mut().find(|p| p.id == AudioDenoise::ID)
+                        && let ParameterData::AudioDenoise(data) = &mut param.data
+                        && let Some(denoise) = modal.downcast_ref::<AudioDenoiseModal>()
+                    {
+                        *data = denoise.into();
                     }
                     self.modal = None;
                 }

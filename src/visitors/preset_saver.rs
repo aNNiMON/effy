@@ -54,6 +54,12 @@ impl ParameterVisitor for PresetSaver {
         }
     }
 
+    fn visit_audio_denoise(&mut self, data: &mut ParameterData) {
+        if let Some(v) = AudioDenoise::save_preset(&self.ctx, data) {
+            self.add(AudioDenoise::ID, &v);
+        }
+    }
+
     fn visit_audio_volume(&mut self, data: &mut ParameterData) {
         if let Some(v) = AudioVolume::save_preset(&self.ctx, data) {
             self.add(AudioVolume::ID, &v);

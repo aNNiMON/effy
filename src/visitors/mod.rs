@@ -5,6 +5,7 @@ pub(crate) trait ParameterVisitor {
     fn visit_disable_audio(&mut self, data: &mut ParameterData);
     fn visit_audio_bitrate(&mut self, data: &mut ParameterData);
     fn visit_audio_crystalizer(&mut self, data: &mut ParameterData);
+    fn visit_audio_denoise(&mut self, data: &mut ParameterData);
     fn visit_audio_volume(&mut self, data: &mut ParameterData);
     fn visit_audio_pitch(&mut self, data: &mut ParameterData);
     fn visit_speed_factor(&mut self, data: &mut ParameterData);

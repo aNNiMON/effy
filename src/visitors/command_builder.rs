@@ -84,6 +84,10 @@ impl ParameterVisitor for CommandBuilder {
         AudioCrystalizer::build_command(self, data);
     }
 
+    fn visit_audio_denoise(&mut self, data: &mut ParameterData) {
+        AudioDenoise::build_command(self, data);
+    }
+
     fn visit_audio_volume(&mut self, data: &mut ParameterData) {
         AudioVolume::build_command(self, data);
     }

@@ -1,3 +1,4 @@
+pub mod audio_denoise_model;
 pub mod crop_model;
 pub mod lut_model;
 pub mod trim_model;
@@ -9,7 +10,10 @@ use std::{
     sync::Arc,
 };
 
-use crate::model::{crop_model::CropData, lut_model::LutData, trim_model::TrimData};
+use crate::model::{
+    audio_denoise_model::AudioDenoiseData, crop_model::CropData, lut_model::LutData,
+    trim_model::TrimData,
+};
 
 /// Main UI panes
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -101,6 +105,7 @@ pub(crate) enum AppEvent {
     AddOutput(String),
     SaveCompleted(bool),
     Redraw,
+    OpenAudioDenoiseModal(AudioDenoiseData),
     OpenTrimModal(TrimData),
     OpenCropModal(CropData),
     OpenLutModal(LutData),

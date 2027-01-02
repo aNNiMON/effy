@@ -13,6 +13,8 @@ pub(crate) enum ModalResult {
     Trim,
     /// Crop modal
     Crop,
+    /// Audio denoise modal
+    AudioDenoise,
     /// LUT modal
     Lut(usize),
     /// Modal for custom parameter values
@@ -42,6 +44,7 @@ impl dyn UiModal {
 }
 
 mod alert;
+mod audio_denoise;
 mod copy;
 mod crop;
 mod custom_select;
@@ -51,6 +54,7 @@ mod save_as_file;
 mod trim;
 
 pub(crate) use alert::{AlertKind, AlertModal};
+pub(crate) use audio_denoise::AudioDenoiseModal;
 pub(crate) use copy::CopyModal;
 pub(crate) use crop::CropModal;
 pub(crate) use custom_select::CustomSelectModal;

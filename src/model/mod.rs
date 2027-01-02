@@ -62,8 +62,8 @@ impl FromStr for Bitrate {
         } else {
             let value = value_str.parse::<u32>().map_err(|_| "Invalid value")?;
             let unit = match unit_str.to_ascii_lowercase().as_str() {
-                "" | "k" | "K" => BitrateType::K,
-                "m" | "M" => BitrateType::M,
+                "" | "k" => BitrateType::K,
+                "m" => BitrateType::M,
                 _ => return Err("Invalid unit"),
             };
             Ok(Bitrate(value, unit))
